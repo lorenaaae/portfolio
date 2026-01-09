@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>自我介绍 - AIGC视觉美学</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="intro-phase">
+  <div id="bg-overlay"></div>
+
+  <main id="about" ...>
+    <section class="intro-wrap" ...>
+      <!-- ① 保留这块头像+文案（初始化时只显示它） -->
+      <div class="intro-header" id="about-header" style="margin-bottom: 28px; text-align:center;">
+        <img src="assets/img/avatar.jpg" alt="avatar" style="width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 30px rgba(0,0,0,.2)"/>
+        <h2 style="margin-top:12px;color:#fff;font-weight:600;">你好，我是Lorena 🌙</h2>
+        <p style="color:#eef;opacity:.85;">中传24级数字媒体艺术专业在读，专注于AIGC内容创作、互动体验与商业场景。</p>
+        <p style="color:#eef;opacity:.85;">具备强内容理解力、视觉审美与用户洞察能力，熟悉多模态生成模型及提示词工程，能够从用户需求出发，设计 AI 驱动的内容产品与创意玩法。
+对 AI + 内容叙事 / 泛娱乐 / 互动叙事方向有持续探索与实践经验。</p>
+        <p style="color:#eef;opacity:.65;margin-top:8px;">（点击此处继续）</p>
+      </div>
+
+      <!-- ② 新的“圆弧三卡”容器：初始隐藏（hidden），后续淡入 -->
+      <div id="intro-cards" class="arc-cards hidden" aria-hidden="true">
+        <!-- 个人经历 -->
+        <div class="arc-card" data-key="exp" tabindex="0">
+          <img class="card-face back"  src="assets/img/card-back.jpg"              alt="">
+          <img class="card-face front" src="assets/img/personalexperience.jpg"     alt="个人经历">
+          <div class="title">个人经历</div>
+        </div>
+        <!-- 荣誉获得 -->
+        <div class="arc-card" data-key="honor" tabindex="0">
+          <img class="card-face back"  src="assets/img/card-back.jpg"              alt="">
+          <img class="card-face front" src="assets/img/honors.jpg"                 alt="荣誉获得">
+          <div class="title">荣誉获得</div>
+        </div>
+        <!-- 职业技能 -->
+        <div class="arc-card" data-key="skills" tabindex="0">
+          <img class="card-face back"  src="assets/img/card-back.jpg"              alt="">
+          <img class="card-face front" src="assets/img/职业技能.jpg"               alt="职业技能">
+          <div class="title">职业技能</div>
+        </div>
+        <div class="arc-hint">请将鼠标移到左右卡片（或轻触左右），卡片会沿弧线旋转到中间；点击中间卡进入子界面</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 保留你现有的子界面弹层 -->
+  <!-- 子界面弹层（必须和 JS 选择器一致的类名/ID） -->
+  <div id="intro-subpage" class="subpage">
+    <div class="subpage-bg"></div>
+
+    <div class="subpage-content">
+      <div class="subpage-card">
+        <div class="exit-btn">×</div>
+        <h3 class="subpage-title"></h3>
+        <div class="subpage-body"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/helpers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

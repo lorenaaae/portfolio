@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>作品展示</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+
+</head>
+<body class="works-mode">
+  <div id="works">
+    <!-- 星空背景（复用 stars.js） -->
+    <canvas id="stars"></canvas>
+
+    <!-- 顶部标题 -->
+    <h1 class="works-title">作品展示</h1>
+
+    <!-- 多米诺式液态玻璃四卡（可横向滑动） -->
+    <section id="works-deck" class="deck">
+      <!-- 1 粉 -->
+      <article class="wcard" data-key="aigc" data-theme="pink">
+        <div class="wimg"><img src="assets/img/works-pink.jpg" alt="AIGC 视觉生成实验"></div>
+        <div class="wcaption">AIGC 视觉生成实验</div>
+      </article>
+
+      <!-- 2 蓝 -->
+      <article class="wcard" data-key="proc" data-theme="blue">
+        <div class="wimg"><img src="assets/img/works-blue.jpg" alt="数字艺术与视觉程序化"></div>
+        <div class="wcaption">数字艺术与视觉程序化</div>
+      </article>
+
+      <!-- 3 橙 -->
+      <article class="wcard" data-key="viz" data-theme="orange">
+        <div class="wimg"><img src="assets/img/works-orange.jpg" alt="视觉设计与影像作品"></div>
+        <div class="wcaption">视觉设计与影像作品</div>
+      </article>
+      
+      <!-- 4 绿 -->
+      <article class="wcard" data-key="webx" data-theme="green">
+        <div class="wimg"><img src="assets/img/works-green.jpg" alt="Web 交互与小产品"></div>
+        <div class="wcaption">智能产品与 Web 交互</div>
+      </article>
+
+    </section>
+    <!-- 居中出现的月亮（平时隐藏；JS 退场后加 .show） -->
+    <img id="works-moon" class="works-moon" src="assets/img/moon.png" alt="moon" />
+
+
+  </div>
+
+  <!-- 子界面弹层（点击某卡进入） -->
+  <div id="work-subpage" class="work-subpage">
+    <div class="work-bg"></div>
+    <div class="work-content">
+      <button class="work-exit" aria-label="退出">×</button>
+      <div class="work-head">
+        <h2 class="work-title">—</h2>
+        <p class="work-sub">—</p>
+      </div>
+      <!-- 2~4 个项目卡片容器（JS 注入） -->
+      <div class="proj-grid"></div>
+    </div>
+  </div>
+
+  <!-- 轻量 Lightbox（看大图/视频） -->
+  <div id="lightbox" class="lightbox">
+    <div class="lb-bg"></div>
+    <div class="lb-body">
+      <button class="lb-exit" aria-label="关闭">×</button>
+      <div class="lb-slot"></div>
+    </div>
+  </div>
+
+  <script src="js/helpers.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
